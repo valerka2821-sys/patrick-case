@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Patrick Case</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <button class="close-btn" id="closeBtn" aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span>Закрыть</span>
+      </button>
+      <div class="logo">
+        <span class="logo-icon">⭐</span>
+        <span class="logo-text">Patrick Case</span>
+      </div>
+      <button class="menu-btn" aria-label="Меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- User bar -->
+    <div class="user-bar">
+      <div class="user-info">
+        <div class="avatar">P</div>
+        <div class="stars">
+          <span class="star-icon">⭐</span>
+          <span id="balance">21</span>
+        </div>
+      </div>
+      <button class="topup-btn" id="topupBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        Пополнить
+      </button>
+    </div>
+
+    <!-- LIVE bar -->
+    <div class="live-bar">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        LIVE
+      </div>
+      <div class="live-track">
+        <div class="live-items" id="liveItems">
+          <div class="live-item">🎂</div>
+          <div class="live-item">🎩</div>
+          <div class="live-item">🚗</div>
+          <div class="live-item">💰</div>
+          <div class="live-item">🎀</div>
+          <div class="live-item">🧸</div>
+          <div class="live-item">🎁</div>
+          <div class="live-item">⭐</div>
+          <div class="live-item">👑</div>
+          <div class="live-item">💎</div>
+          <div class="live-item">🚀</div>
+          <div class="live-item">🔥</div>
+          <div class="live-item">🎂</div>
+          <div class="live-item">🎩</div>
+          <div class="live-item">🚗</div>
+          <div class="live-item">💰</div>
+          <div class="live-item">🎀</div>
+          <div class="live-item">🧸</div>
+          <div class="live-item">🎁</div>
+          <div class="live-item">⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tournament banner -->
+    <section class="tournament-banner">
+      <div class="banner-inner">
+        <div class="banner-header">
+          <h2 class="banner-title">ТУРНИР НЕДЕЛИ</h2>
+          <p class="banner-sub">Трать звёзды, зарабатывай очки</p>
+          <div class="banner-dates">10.08.2026 – 16.08.2026</div>
+        </div>
+
+        <div class="podium-wrap">
+          <div class="podium">
+            <div class="place place-2">
+              <div class="place-prize">🍇</div>
+              <div class="place-base">
+                <span class="place-num">2</span>
+              </div>
+            </div>
+            <div class="place place-1">
+              <div class="place-prize">🧢</div>
+              <div class="place-base">
+                <span class="place-num">1</span>
+              </div>
+            </div>
+            <div class="place place-3">
+              <div class="place-prize">💪</div>
+              <div class="place-base">
+                <span class="place-num">3</span>
+              </div>
+            </div>
+          </div>
+          <div class="mascot">⭐</div>
+        </div>
+
+        <div class="timer-badge">
+          Осталось: <span id="timer">2 д.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="categories">
+      <button class="cat-btn" id="catBtn">
+        Все категории
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free cases -->
+    <section class="section">
+      <div class="section-header">
+        <h3>Бесплатные кейсы</h3>
+        <button class="collapse-btn" id="collapseFree">Свернуть ▲</button>
+      </div>
+      <div class="cases-grid" id="freeCases"></div>
+    </section>
+
+    <!-- Popular cases -->
+    <section class="section">
+      <div class="section-header">
+        <h3>Популярные кейсы</h3>
+      </div>
+      <div class="cases-grid paid" id="paidCases"></div>
+    </section>
+
+    <!-- Bottom nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item" data-tab="games">
+        <span class="nav-icon">🎮</span>
+        <span class="nav-label">Игры <span class="new-badge">NEW</span></span>
+      </button>
+      <button class="nav-item active" data-tab="cases">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">Кейсы</span>
+      </button>
+      <button class="nav-item" data-tab="bonuses">
+        <span class="nav-icon">💎</span>
+        <span class="nav-label">Бонусы <span class="badge">5</span></span>
+      </button>
+      <button class="nav-item" data-tab="trophy">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">Турнир</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Case open modal -->
+  <div class="modal" id="caseModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="case-preview" id="casePreview"></div>
+      <h3 id="caseName">Кейс</h3>
+      <p id="casePrice">Бесплатно</p>
+      <button class="open-btn" id="openCaseBtn">Открыть кейс</button>
+      <div class="result hidden" id="result">
+        <div class="result-glow"></div>
+        <div class="result-item" id="resultItem"></div>
+        <p id="resultText">Вы выиграли!</p>
+        <button class="again-btn" id="againBtn">Открыть ещё</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
